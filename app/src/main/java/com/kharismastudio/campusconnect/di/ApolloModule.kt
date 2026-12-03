@@ -8,17 +8,16 @@ import dagger.hilt.InstallIn
 import dagger.hilt.components.SingletonComponent
 import javax.inject.Singleton
 
-@Provides
-@Singleton
-fun provideInfoMitraRepository(
-    apolloClient: ApolloClient
-): InfoMitraRepository {
-    return InfoMitraRepository(apolloClient)
-}
-
 @Module
 @InstallIn(SingletonComponent::class)
 object ApolloModule {
+    @Provides
+    @Singleton
+    fun provideInfoMitraRepository(
+        apolloClient: ApolloClient
+    ): InfoMitraRepository {
+        return InfoMitraRepository(apolloClient)
+    }
 
     @Provides
     @Singleton

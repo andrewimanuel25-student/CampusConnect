@@ -10,7 +10,7 @@ kotlin {
         compileSdk = 35
         minSdk = 29
     }
-    
+
     jvm("desktop")
 
     sourceSets {
@@ -25,12 +25,8 @@ kotlin {
             }
         }
 
-        // Use 'androidDeviceTest' for instrumented tests in the KMP Android library plugin
-        val androidDeviceTest by getting {
+        val desktopMain by getting {
             dependencies {
-                implementation(libs.androidx.runner)
-                implementation(libs.androidx.core)
-                implementation(libs.androidx.junit)
             }
         }
     }

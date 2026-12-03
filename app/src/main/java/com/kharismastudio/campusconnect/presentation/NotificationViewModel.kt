@@ -57,9 +57,3 @@ class NotificationViewModel @Inject constructor(
         super.onCleared()
     }
 }
-
-@Provides
-@Singleton
-fun provideNotificationSocketManager(): NotificationSocketManager {
-    return NotificationSocketManager()
-}

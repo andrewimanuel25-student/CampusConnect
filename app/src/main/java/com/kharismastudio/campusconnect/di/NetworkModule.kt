@@ -1,22 +1,5 @@
 package com.kharismastudio.campusconnect.di
 
-//import com.kharismastudio.campusconnect.data.local.AnnouncementDao
-//import com.kharisma.campusconnect.data.repository.AnnouncementRepository
-//import com.kharismastudio.campusconnect.data.remote.AnnouncementApi
-////import com.kharismastudio.campusconnect.data.repository.AnnouncementRepository
-//import dagger.Module
-//import dagger.Provides
-//import dagger.hilt.InstallIn
-//import dagger.hilt.components.SingletonComponent
-//
-//import okhttp3.OkHttpClient
-//import okhttp3.logging.HttpLoggingInterceptor
-//import retrofit2.Retrofit
-//import retrofit2.converter.gson.GsonConverterFactory
-//import javax.inject.Singleton
-//
-//import com.kharismastudio.campusconnect.data.NotificationSocketManager
-
 import com.kharismastudio.campusconnect.data.remote.AnnouncementApi
 import com.kharismastudio.campusconnect.data.repository.AnnouncementRepository
 //import com.squareup.moshi.Moshi
@@ -76,12 +59,12 @@ object NetworkModule {
             AnnouncementApi::class.java
         )
     }
-    @Provides
-    @Singleton
-    fun provideAnnouncementRepository(
-        api: AnnouncementApi,
-    ): AnnouncementRepository {
-        return AnnouncementRepository(api)
-
-    }
+//    @Provides
+//    @Singleton
+//    fun provideAnnouncementRepository(
+//        api: AnnouncementApi,
+//    ): AnnouncementRepository {
+//        return AnnouncementRepository(api)
+//
+//    }
 }

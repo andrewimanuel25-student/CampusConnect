@@ -53,79 +53,77 @@ import androidx.compose.runtime.getValue
         }
     }
 
-                when (val currentState = state) {
-                    is AnnouncementUiState.Loading -> {
-                        Box(
-                            modifier = Modifier.fillMaxSize(),
-                            contentAlignment = Alignment.Center
-                        ) {
-                            CircularProgressIndicator()
-                        }
+    when (val currentState = state) {
+        is AnnouncementUiState.Loading -> {
+            Box(
+                modifier = Modifier.fillMaxSize(),
+                contentAlignment = Alignment.Center
+            ) {
+                CircularProgressIndicator()
+            }
+        }
+
+        is AnnouncementUiState.Success -> {
+            LazyColumn(
+                modifier = Modifier.fillMaxSize()
+            ) {
+                items(
+                    items = currentState.data,
+                    key = { it.id }
+                ) {
+                        announcement -> Card(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(
+                            horizontal = 12.dp,
+                            vertical = 6.dp
+                        )
+                ) {
+                    Column(
+                        modifier = Modifier.padding(16.dp)
+                    ) {
+                        Text(
+                            text = announcement.judul,
+                            style = MaterialTheme.typography.titleMedium,
+                            fontWeight = FontWeight.Bold
+                        )
+                        Text(
+                            text = announcement.isi,
+                            modifier = Modifier.padding(top = 8.dp),
+                            style = MaterialTheme.typography.bodyMedium
+                        )
                     }
-
-                    is AnnouncementUiState.Success -> {
-                        LazyColumn(
-                            modifier = Modifier.fillMaxSize()
-                        ) {
-                            items(
-                                items = currentState.data,
-                                key = { it.id }
-                            ) {
-                                    announcement -> Card(
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .padding(
-                                        horizontal = 12.dp,
-                                        vertical = 6.dp
-                                    )
-                            ) {
-                                Column(
-                                    modifier = Modifier.padding(16.dp)
-                                ) {
-                                    Text(
-                                        text = announcement.judul,
-                                        style = MaterialTheme.typography.titleMedium,
-                                        fontWeight = FontWeight.Bold
-                                    )
-                                    Text(
-                                        text = announcement.isi,
-                                        modifier = Modifier.padding(top = 8.dp),
-                                        style = MaterialTheme.typography.bodyMedium
-                                    )
-                                }
-                            }
-                            }
-                        }
-                    }
-
-                    is AnnouncementUiState.Error -> {
-                        Column(
-                            modifier = Modifier
-                                .fillMaxSize()
-                                .padding(24.dp),
-                            verticalArrangement = Arrangement.Center,
-                            horizontalAlignment = Alignment.CenterHorizontally
-                        ) {
-                            Text(
-                                text = currentState.message
-                            )
-
-                            Button(
-                                onClick = { viewModel.muatUlang() },
-                                modifier = Modifier.padding(top = 16.dp)
-                            ) {
-                                Text("Coba Lagi")
-                            }
-
-                            Button(
-                                onClick = { viewModel.refreshAnnouncements()
-                                }
-                            ) {
-                                Text("Refresh")
-                            }
-                        }
-                    }
+                }
                 }
             }
         }
+
+        is AnnouncementUiState.Error -> {
+            Column(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .padding(24.dp),
+                verticalArrangement = Arrangement.Center,
+                horizontalAlignment = Alignment.CenterHorizontally
+            ) {
+                Text(
+                    text = currentState.message
+                )
+
+                Button(
+                    onClick = { viewModel.muatUlang() },
+                    modifier = Modifier.padding(top = 16.dp)
+                ) {
+                    Text("Coba Lagi")
+                }
+
+                Button(
+                    onClick = { viewModel.refreshAnnouncements()
+                    }
+                ) {
+                    Text("Refresh")
+                }
+            }
         }
+    }
+}
