@@ -34,6 +34,8 @@ android {
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_11
         targetCompatibility = JavaVersion.VERSION_11
+
+        isCoreLibraryDesugaringEnabled = true //Modul 10
     }
     kotlinOptions {
         jvmTarget = "11" // Disamakan dengan compileOptions
@@ -108,6 +110,16 @@ dependencies {
         // FragmentActivity untuk integrasi BiometricPrompt
         implementation("androidx.fragment:fragment-ktx:1.8.5")
         implementation( "org.jetbrains.kotlinx:kotlinx-coroutines-play-services:1.9.0" )
+
+    //Modul 10
+        coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.3")
+        // Wearable Data Layer (ponsel ke jam tangan)
+        implementation("com.google.android.gms:play-services-wearable:19.0.0")
+        // Task.await() untuk Google Play Services
+        // (sudah ditambahkan pada Pertemuan 9; jangan diduplikasi)
+        implementation( "org.jetbrains.kotlinx:kotlinx-coroutines-play-services:1.9.0" )
+        // Klien MQTT (Eclipse Paho)
+        implementation( "org.eclipse.paho:org.eclipse.paho.client.mqttv3:1.2.5" )
 }
 
 apollo {
